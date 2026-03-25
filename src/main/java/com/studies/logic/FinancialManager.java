@@ -15,7 +15,11 @@ import java.util.HashMap;
 
 public class FinancialManager {
 
-    private final List<Transaction> allTransactions = new ArrayList<>();
+    private final List<Transaction> allTransactions;
+
+    public FinancialManager(List<Transaction> initialData){
+        this.allTransactions = new ArrayList<>(initialData);
+    }
 
     // Expense Create Methods
     public Expense createExpense(String description, double value, String date) {

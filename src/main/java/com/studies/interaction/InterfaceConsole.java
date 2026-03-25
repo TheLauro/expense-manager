@@ -14,7 +14,11 @@ import java.util.Optional;
 public class InterfaceConsole {
 
     private Scanner sc;
-    private FinancialManager manager = new FinancialManager();
+    private FinancialManager manager;
+
+    public InterfaceConsole(FinancialManager manager){
+        this.manager = manager;
+    }
 
     public void runProgram() {
 
@@ -34,7 +38,7 @@ public class InterfaceConsole {
                     "\n" + "6-Exibir transacoes referentes ao mes atual" +
                     "\n" + "7-Exibir despesas por Categoria" +
                     "\n" + "8-Adicionar nova categoria" +
-                    "\n" + "9-Encerrar Programa");
+                    "\n" + "9-Salvar e encerrar o programa");
 
             switch (option) {
 

@@ -74,7 +74,7 @@
             <configuration>
                 <archive>
                     <manifest>
-                        <mainClass>com.studies.interaction.InterfaceConsole</mainClass>
+                        <mainClass>com.studies.interaction.Main</mainClass>
                     </manifest>
                 </archive>
                 <descriptorRefs>

@@ -2,6 +2,8 @@ package com.studies.save;
 
 import java.io.FileWriter;
 import java.io.FileReader;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 import com.google.gson.reflect.TypeToken;
@@ -32,6 +34,16 @@ public class PersistenceService {
                 .create();
     }
 
+    private void createDirectory(){
+
+        File dir = new File("data");
+
+        if(!dir.exists()){
+            
+            dir.mkdirs();
+        }
+    }
+
     public void saveTransactions(List<Transaction> transactions) {
 
         try (FileWriter writer = new FileWriter(FILE_PATH)) {
@@ -58,10 +70,14 @@ public class PersistenceService {
 
             return transactions;
 
+        } catch(FileNotFoundException e){
+
+            createDirectory();
+            return new ArrayList<>();
+
         } catch (IOException e) {
 
             e.printStackTrace();
-
             return new ArrayList<>();
         }
     }
